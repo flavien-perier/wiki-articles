@@ -566,6 +566,7 @@ code --install-extension ms-python.python
 code --install-extension ms-toolsai.jupyter
 code --install-extension redhat.vscode-xml
 code --install-extension redhat.vscode-yaml
+code --install-extension redhat.ansible
 code --install-extension efoerster.texlab
 
 code --install-extension arjun.swagger-viewer
