@@ -122,7 +122,7 @@ Depuis une machine client (autre que le serveur), il faut utiliser les commandes
 ```bash
 SERVER_IP=192.168.X.X
 
-ssh-keygen -f ~/.ssh/flavien-server -t rsa -b 4096
+ssh-keygen -f ~/.ssh/flavien-server -t mldsa44-ed25519
 ssh-copy-id -i ~/.ssh/flavien-server admin@$SERVER_IP
 
 cat << EOL >> ~/.ssh/config
