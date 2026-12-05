@@ -210,6 +210,10 @@ F-Droid est un store d'applications Android open source. Son dépôt par défaut
 - [Second Wind](https://secondwind.guardianproject.info/): `https://guardianproject-wind.s3.amazonaws.com/fdroid/repo?fingerprint=182cf464d219d340da443c62155198e399fec1bc4379309b775dd9fc97ed97e1`
 - [Collabora Office](https://www.collaboraonline.com/collabora-office/): `https://www.collaboraoffice.com/downloads/fdroid/repo?fingerprint=573258c84e149b5f4d9299e7434b2b69a8410372921d4ae586ba91ec767892cc`
 
+### [Obtainium](https://obtainium.imranr.dev/)
+
+Obtainium est une application permettant de gérer des repo GitHub comme dans un store d'application classique. Quand une application n'est pas disponible directement depuis PlayStore ou F-Droid, il est donc possible de l'installer depuis un dépôt et d'être averti quand une nouvelle release est disponible.
+
 ### L'antivirus
 
 Android étant un système d'exploitation particulièrement vulnérable, il est donc important de posséder un antivirus digne de ce nom.
@@ -308,7 +312,15 @@ AirGuard est en mesure de détecter les [Apple AirTag](https://www.apple.com/air
 
 OpenTagViewer est une application open source qui permet de se connecter à son compte Apple et de suivre ses propres AirTag. Le problème c'est qu'on ne peut pas associer de nouveaux appareils depuis son Android. Il est dans tous les cas nécessaire d'avoir un appareil Apple à portée de main.
 
-C'est dans le cadre de l'opinion, mais tant qu'à avoir un tracker, c'est dans la marque à la pomme que je fais le plus confiance par rapport à Apple et Samsung. Après on s'entend, il y a [Ugreen](https://fr.ugreen.com/) qui fait de bien meilleurs trackers que les AirTag : les [UGREEN FineTrack Duo](https://www.amazon.fr/dp/B0FRLWSGPW) (qui sont quand même compatibles avec le protocole de Google pour ceux qui ont confiance).
+Cette application n'étant ni disponible via le dépôt officiel de Google, ni via F-Droid, il est nécessaire de l'installer via Obtainium (ou directement depuis son apk sur GitHub, mais aucune mise à jour automatique ne pourrait être faite).
+
+C'est de l'opinion, mais tant qu'à avoir un tracker, c'est dans la marque à la pomme que je fais le plus confiance par rapport à Apple et Samsung. Après on s'entend, il y a [Ugreen](https://fr.ugreen.com/) qui fait de bien meilleurs trackers que les AirTag : les [UGREEN FineTrack Duo](https://www.amazon.fr/dp/B0FRLWSGPW) (qui sont quand même compatibles avec le protocole de Google pour ceux qui ont confiance).
+
+### [DroidDeck](https://droid-deck.dev/)
+
+Aujourd'hui, le hardware c'est cher... Mais on a tous un téléphone, alors plutôt que d'acheter une console de jeux ou un pc gamer, pourquoi ne pas faire avec le hardware qu'on a déjà ? C'est ce que propose DroidDeck qui permet de faire tourner un véritable SteamOS directement sur son téléphone.
+
+L'application n'étant elle non plus pas disponible sur le PlayStore ou F-Droid, Obtainium est sans doute la meilleure façon de la gérer.
 
 ### [Termux](https://termux.com/)
 

@@ -130,6 +130,7 @@ Host flavien-server
     HostName $SERVER_IP
     User admin
     Port 22
+    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512
     IdentityFile ~/.ssh/flavien-server
     AddKeysToAgent yes
     IdentitiesOnly yes
