@@ -131,6 +131,7 @@ Host flavien-server
     User admin
     Port 22
     IdentityFile ~/.ssh/flavien-server
+    AddKeysToAgent yes
     IdentitiesOnly yes
 EOL
 ```
