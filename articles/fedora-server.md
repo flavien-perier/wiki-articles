@@ -141,13 +141,24 @@ Par la suite, il faut modifier la configuration du serveur ssh avec la commande 
 
 ```bash
 cat << EOL > /etc/ssh/sshd_config
+Port 22
 PubkeyAuthentication yes
 PasswordAuthentication no
 ChallengeResponseAuthentication no
 UsePAM yes
-X11Forwarding no
 PrintMotd no
+PermitRootLogin no
+PermitEmptyPasswords no
+LoginGraceTime 30
 AcceptEnv LANG LC_*
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512
+
+X11Forwarding no
+AllowAgentForwarding no
+AllowTcpForwarding no
+PermitTunnel no
+GatewayPorts no
+
 Subsystem       sftp    /usr/libexec/openssh/sftp-server
 EOL
 systemctl reload sshd
