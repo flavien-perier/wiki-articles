@@ -51,7 +51,6 @@ Il est également possible d'aller plus loin en allant dans les paramètres avan
 - `toolkit.telemetry.reportingpolicy.firstRun`: false
 - `toolkit.telemetry.shutdownPingSender.enabled`: false
 - `toolkit.telemetry.unified`: false
-- `toolkit.telemetry.updatePing.enabled`: false
 - `toolkit.telemetry.archive.enabled`: false
 - `datareporting.healthreport.uploadEnabled`: false
 - `datareporting.policy.dataSubmissionEnabled`: false

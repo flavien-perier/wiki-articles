@@ -192,6 +192,8 @@ flatpak override --user --env=GTK_THEME="Sweet-Dark-v40"
 flatpak override --user --env=ICON_THEME="Sweet-Rainbow"
 ```
 
+Pour les fonds d'écran, [voici ma liste hébergée sur ProtonDrive](https://drive.proton.me/urls/5F3HDWAH2W#2PufaLh9EyUV).
+
 ### Nommage des dossiers
 
 Pour des questions d'habitude, il est souvent plus simple d'utiliser la convention de nommage des dossiers en anglais. Pour les renommer dans XFCE, il est possible d'utiliser les commandes suivantes :
