@@ -461,67 +461,52 @@ chmod 500 ~/bin
 
 Je fais personnellement le choix d'installer mes différents outils directement au niveau de mon système et non pas dans des conteneurs Flatpak. S'agissant de mes outils de travail, je fais cela afin de réduire au maximum les désagréments que pourrait causer la non-accessibilité d'une ressource du système depuis un conteneur. Il est cependant possible d'installer la plupart de ces outils à travers Flatpak.
 
-### Environnement Java/Kotlin
+### [Mise](https://mise.jdx.dev/)
 
-De la même façon que NVM gère les versions de Node.js, il est possible d'utiliser [SdkMan](https://sdkman.io/) afin de gérer les versions d'[Open JDK](https://openjdk.java.net/), [GraalVM](https://www.graalvm.org/) ou encore [Maven](https://maven.apache.org/) nécessaires au fonctionnement de nos projets.
+Mise (pour "mise en place") est un outil permettant de définir son environnement de dev de manière assez simple.
+
+Son avantage principal est qu'il est possible de mettre un fichier `mise.toml` à la racine d'un projet et de préciser à l'intérieur la version des outils que l'on veut utiliser (par exemple la version de Node.js, de Java...). Quand on arrive dans le dossier à la suite d'un `cd`, Mise modifie automatiquement le `$PATH` et les variables d'environnement pour qu'on ait uniquement les versions des outils requises par le projet.
 
 ```bash
-curl -s "https://get.sdkman.io" | bash
-source "$HOME/.sdkman/bin/sdkman-init.sh"
+sudo pacman -S mise
 
-chmod u+w ~/.bashrc
-echo 'source "$HOME/.sdkman/bin/sdkman-init.sh"' >> ~/.bashrc
-chmod u-w ~/.bashrc
+# Java
+mise use -g java@oracle-graalvm-25
+mise use -g maven@latest
+mise use -g mvnd@latest
+mise use -g gradle@latest
 
-chmod u+w ~/.zshrc
-echo 'source "$HOME/.sdkman/bin/sdkman-init.sh"' >> ~/.zshrc
-chmod u-w ~/.zshrc
+# Node.js
+mise use -g node@lts
+mise use -g npm@latest
 
-# Fish compatibility
-echo '#!/usr/bin/fish
+# Rust
+mise use -g rust@stable
 
-function sdk
-  bash -c "source $HOME/.sdkman/bin/sdkman-init.sh && sdk $argv"
-end
-
-for VERSION in $HOME/.sdkman/candidates/* ;
-  set -gx PATH $PATH $VERSION/current/bin
-end' | tee ~/.config/fish/conf.d/sdkman.fish
-
-# Install GraalVM 25
-sdk install java 25-graal
-sdk install maven
-sdk install mvnd
-sdk install gradle
-sdk use java 25-graal
+# Go
+mise use -g go@latest
 ```
 
-### Environnement Node.js
-
-Quand on travaille sur différents projets JavaScript, on peut être amené à utiliser différentes versions de [Node.js](https://nodejs.org/en/) en fonction des projets. Il est alors possible de passer par [NVM (Node Version Manager)](https://github.com/nvm-sh/nvm), qui va permettre de changer de version de Node.js en seulement quelques commandes.
+Pour que Mise soit capable de charger automatiquement les configurations des environnements en arrivant dans un dossier, il est nécessaire de l'ajouter à ses différents shells :
 
 ```bash
-sudo pacman -S nvm
-
-chmod u+w ~/.bashrc
-echo "source /usr/share/nvm/init-nvm.sh" >> ~/.bashrc
-chmod u-w ~/.bashrc
-
-chmod u+w ~/.zshrc
-echo "source /usr/share/nvm/init-nvm.sh" >> ~/.zshrc
-chmod u-w ~/.zshrc
-
-nvm install --lts
-nvm use stable
+chmod u+w ~/.bashrc ~/.zshrc ~/.config/fish/config.fish
+echo 'eval "$(/usr/bin/mise activate bash)"' >> ~/.bashrc
+echo 'eval "$(/usr/bin/mise activate zsh)"' >> ~/.zshrc
+echo '/usr/bin/mise activate fish | source' >> ~/.config/fish/config.fish
+chmod u-w ~/.bashrc ~/.zshrc ~/.config/fish/config.fish
 ```
 
-### Autres langages
-
-Même si je ne code pas directement dans ces technologies, le [GO](https://golang.org/) de Google et le [Rust](https://www.rust-lang.org/) de Mozilla, sont deux langages de programmation de bas niveau qui sont en train de s'imposer. Je les installe afin d'avoir la possibilité de compiler différents projets quand c'est nécessaire.
+Pour mettre à jour les versions des outils gérés par Mise :
 
 ```bash
-sudo pacman -S go rustup
-rustup default stable
+mise upgrade
+```
+
+Pour lister ce qui est installé avec Mise :
+
+```bash
+mise ls
 ```
 
 ### Outils [JetBrains](https://www.jetbrains.com/)
@@ -1922,8 +1907,6 @@ Un petit script qui met à jour toutes nos applications avec les différents ges
 
 set -e
 
-source "$HOME/.sdkman/bin/sdkman-init.sh"
-
 echo "Update pacman"
 sudo pacman --noconfirm -q -Syyu
 sudo pacman --noconfirm -q -S "linux$(uname -r | cut -f1,2 -d. | tr -d ".")-headers"
@@ -1940,8 +1923,8 @@ sudo docker images --format "{{.Repository}}:{{.Tag}}" | xargs -r -L1 sudo docke
 echo "Update Podman"
 podman images --format "{{.Repository}}:{{.Tag}}" | xargs -r -L1 podman pull -q &
 
-echo "Update SDK"
-sdk update &
+echo "Update Mise"
+mise upgrade &
 
 echo "Update Flatpak"
 flatpak update --noninteractive -y &
