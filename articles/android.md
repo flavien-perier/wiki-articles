@@ -254,6 +254,16 @@ En France, les numéros de démarchage sont tenus de nous appeler avec des plage
 
 Cette méthode n'est sûrement pas aussi efficace qu'un service en ligne, mais a le mérite de garantir le respect de ses données tout en limitant la nuisance provoquée par ces appels.
 
+### [HeliBoard](https://f-droid.org/fr/packages/helium314.keyboard/)
+
+Il s'agit d'un clavier pour téléphone open source. Ce qui le rend particulier est qu'il intègre le "flow", c'est-à-dire la possibilité d'écrire en passant simplement son doigt au-dessus des lettres. Il faut cependant malheureusement installer un composant propriétaire dans l'app pour pouvoir utiliser cette fonctionnalité.
+
+Le composant en question est téléchargable [ici](https://github.com/erkserkserks/openboard/tree/master/app/src/main/jniLibs). Sur la plupart des téléphones, la version à récupérer devrait être `arm64-v8a`.
+
+Pour avoir un clavier plus performant pour mon usage personnel, j'ai développé un petit script [heliboard-dict-builder](https://github.com/flavien-perier/heliboard-dict-builder) qui permet de créer un dictionnaire personnalisé qui s'appuie sur l'historique de mes SMS et sur les pages de ce wiki. Ainsi le dictionnaire est facilement entrainable sur ma façon de parler... Sans nécessiter de faire passer mes données sur un service cloud quelconque.
+
+Sur un téléphone, le clavier est un des éléments qui nécessitent le plus de confiance et de vie privée. Il est donc très important d'avoir confiance dans l'application qu'on utilise. HeliBoard est open source avec une large communautée, donc auditable et audité. Ce qui augmente le niveau de confiance qu'on peut avoir dans cette app. Et son autre avantage est qu'il ne possède pas les permissions Android qui lui permettraient d'accéder à internet, ce qui le rend d'autant plus fiable. Et même si elle est extrêmement pratique et efficace, cela rend l'application [Microsoft SwiftKey](https://www.microsoft.com/en-us/swiftkey) assez dangereuse, serait-ce car elle est remplie d'outils de télémétrie et que nos habitudes de saisie sont envoyées vers le cloud pour améliorer les modèles de Microsoft (modèle de saisie, pas LLM).
+
 ### [Beeper](https://www.beeper.com/)
 
 Beeper est une application de messagerie qui permet d'avoir tous ses comptes au même endroit. Il est donc possible de communiquer sur Messenger, Instagram, WhatsApp, Telegram... Et le tout dans une même interface.
