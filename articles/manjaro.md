@@ -179,7 +179,7 @@ Le thème `Sweet Dark` étant un thème [GTK](https://www.gtk.org/), les applica
 flatpak install --user org.kde.KStyle.Adwaita
 ```
 
-Pour rendre accessible les thèmes, icons et polices pour les applications flatpak il suffit de taper les commandes :
+Pour rendre accessibles les thèmes, icônes et polices pour les applications flatpak il suffit de taper les commandes :
 
 ```bash
 flatpak override --user --reset
