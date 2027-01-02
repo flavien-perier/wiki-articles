@@ -1554,19 +1554,110 @@ Il s'agit d'une puissante solution de backup pour Linux. Bien qu'il existe des i
 sudo pacman -S borg
 ```
 
+Pour que borg puisse piloter le remote il faut aussi l'installer sur le serveur en remote. Dans le cas présent il s'agit d'un serveur Fedora :
+
+```bash
+sudo dnf install borgbackup
+```
+
 Pour initialiser un backup sur un serveur en remote voici la commande :
 
 ```bash
 borg init --encryption=repokey ssh://mon-server/~/backup
 ```
 
-Il est à noter que pour que borg pilote le remote il faut aussi l'installer sur le serveur en remote. Dans le cas présent il s'agit d'un serveur Fedora :
+Sur le serveur pour monter le backup :
 
 ```bash
-sudo dnf install borgbackup
+mkdir -p /tmp/borg-mnt
+borg list ~/backup
+borg mount ~/backup /tmp/borg-mnt
+borg umount /tmp/borg-mnt
 ```
 
-Pour faire son script de backup personnalisé le plus simple est encore de se référer [à la documentation officielle](https://borgbackup.readthedocs.io/en/stable/quickstart.html).
+Pour récupérer le backup remote sur sa machine :
+
+```bash
+mkdir -p /home/user/Documents/borg-backup
+cd /home/user/Documents/borg-backup
+borg list ssh://mon-server/~/backup
+borg extract ssh://mon-server/~/backup::NOM_ARCHIVE
+```
+
+Pour faire son script de backup personnalisé, [la documentation officielle](https://borgbackup.readthedocs.io/en/stable/quickstart.html) est un bon début.
+
+Dans mon cas ça donne un script de backup qui ressemble à ça :
+
+```bash
+#!/bin/bash
+
+export BORG_REPO="ssh://mon-server/~/backup"
+export BORG_PASSPHRASE='password'
+
+info() {
+  printf "\n%s %s\n\n" "$( date )" "$*" >&2
+}
+
+trap 'echo $( date ) Backup interrupted >&2; exit 2' INT TERM
+
+info "Starting backup"
+borg create \
+  --verbose \
+  --filter AME \
+  --list \
+  --stats \
+  --show-rc \
+  --compression lz4 \
+  --exclude-caches \
+  --exclude 'sh:home/*/.cache/*' \
+  --exclude 'sh:home/*/.claude/*' \
+  --exclude 'sh:home/*/.m2/*' \
+  --exclude 'sh:home/*/.npm/*' \
+  --exclude 'sh:home/*/.ssh/*' \
+  --exclude 'sh:home/*/.var/*' \
+  --exclude 'sh:home/*/.icons/*' \
+  --exclude 'sh:home/*/.fonts/*' \
+  --exclude 'sh:home/*/.themes/*' \
+  --exclude 'sh:home/*/.android/*' \
+  --exclude 'sh:home/*/.local/share/JetBrains/*' \
+  --exclude 'sh:home/*/.local/share/flatpak/*' \
+  --exclude 'sh:home/*/.local/share/mise/*' \
+  --exclude 'sh:home/*/Downloads/*' \
+  --exclude 'sh:home/*/Videos/*' \
+  --exclude '*/node_modules' \
+  ::'{hostname}-{now}' \
+  /home
+backup_exit=$?
+
+info "Pruning repository"
+borg prune \
+  --list \
+  --glob-archives '{hostname}-*' \
+  --show-rc \
+  --keep-daily 7 \
+  --keep-weekly 4 \
+  --keep-monthly  6
+prune_exit=$?
+
+info "Compacting repository"
+borg compact
+compact_exit=$?
+
+global_exit=$(( backup_exit > prune_exit ? backup_exit : prune_exit ))
+global_exit=$(( compact_exit > global_exit ? compact_exit : global_exit ))
+
+if [ ${global_exit} -eq 0 ]
+then
+    info "Backup, Prune, and Compact finished successfully"
+elif [ ${global_exit} -eq 1 ]
+then
+    info "Backup, Prune, and/or Compact finished with warnings"
+else
+    info "Backup, Prune, and/or Compact finished with errors"
+fi
+
+exit ${global_exit}
+```
 
 ### [Smartmontools](https://www.smartmontools.org/)
 
@@ -1909,7 +2000,10 @@ set -e
 
 echo "Update pacman"
 sudo pacman --noconfirm -q -Syyu
-sudo pacman --noconfirm -q -S "linux$(uname -r | cut -f1,2 -d. | tr -d ".")-headers"
+if grep -q '^ID=manjaro$' /etc/os-release
+then
+  sudo pacman --noconfirm -q -S "linux$(uname -r | cut -f1,2 -d. | tr -d ".")-headers"
+fi
 
 echo "Update yay"
 yay --noconfirm -q -Syyu
@@ -1963,7 +2057,7 @@ root-clean() {
   USER_HOME="$3"
 
   echo "Clean pacman"
-  pamac remove --orphans --no-confirm
+  pacman -Qtdq | xargs -r pacman -Rns --noconfirm
   pacman -Scc --noconfirm
 
   if [ $CLEAN_CACHE -eq 1 ]
