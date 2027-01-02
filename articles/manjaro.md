@@ -184,9 +184,12 @@ Pour rendre accessible les thèmes, icons et polices pour les applications flatp
 ```bash
 flatpak override --user --reset
 
-flatpak override --user --filesystem=$HOME/.themes
-flatpak override --user --filesystem=$HOME/.icons
+flatpak override --user --filesystem=$HOME/.local/share/fonts
 flatpak override --user --filesystem=$HOME/.fonts
+flatpak override --user --filesystem=$HOME/.local/share/icons
+flatpak override --user --filesystem=$HOME/.icons
+flatpak override --user --filesystem=$HOME/.local/share/themes
+flatpak override --user --filesystem=$HOME/.themes
 
 flatpak override --user --env=GTK_THEME="Sweet-Dark-v40"
 flatpak override --user --env=ICON_THEME="Sweet-Rainbow"
@@ -1615,8 +1618,11 @@ borg create \
   --exclude 'sh:home/*/.npm/*' \
   --exclude 'sh:home/*/.ssh/*' \
   --exclude 'sh:home/*/.var/*' \
-  --exclude 'sh:home/*/.icons/*' \
+  --exclude 'sh:home/*/.local/share/fonts/*' \
   --exclude 'sh:home/*/.fonts/*' \
+  --exclude 'sh:home/*/.local/share/icons/*' \
+  --exclude 'sh:home/*/.icons/*' \
+  --exclude 'sh:home/*/.local/share/themes/*' \
   --exclude 'sh:home/*/.themes/*' \
   --exclude 'sh:home/*/.android/*' \
   --exclude 'sh:home/*/.local/share/JetBrains/*' \
@@ -1624,6 +1630,7 @@ borg create \
   --exclude 'sh:home/*/.local/share/mise/*' \
   --exclude 'sh:home/*/Downloads/*' \
   --exclude 'sh:home/*/Videos/*' \
+  --exclude 'sh:home/*/Music/*' \
   --exclude '*/node_modules' \
   ::'{hostname}-{now}' \
   /home
@@ -2038,7 +2045,7 @@ Comme son nom l'indique, ce script permet de nettoyer différents éléments du 
 ```bash
 #!/bin/bash
 
-PROTECTED_FOLDER=(".ssh" ".themes" ".icons" ".fonts" "Templates" "Pictures" "Videos" "Music")
+PROTECTED_FOLDER=(".ssh" ".local/share/themes" ".local/share/icons" ".local/share/fonts" "Templates" "Pictures" "Videos" "Music")
 PROTECTED_FILETYPE=("pdf" "zip" "tar" "gz" "7z" "wav" "mp3" "mp4" "mkv" "mov")
 HISTORY_PREFIX_TO_CLEAN=("pacman" "yay" "flatpak" "clear" "ls" "ll" "rm" "mv" "mkdir" "rmdir" "touch" "tar" "7z" "zip" "unzip" "unrar")
 
