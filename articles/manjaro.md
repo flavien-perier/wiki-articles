@@ -2045,7 +2045,7 @@ Comme son nom l'indique, ce script permet de nettoyer différents éléments du 
 ```bash
 #!/bin/bash
 
-PROTECTED_FOLDER=(".ssh" ".local/share/themes" ".local/share/icons" ".local/share/fonts" "Templates" "Pictures" "Videos" "Music")
+PROTECTED_FOLDER=(".ssh" "Templates" "Pictures" "Videos" "Music" ".local/share/fonts" ".local/share/themes" ".local/share/icons/Papirus" ".local/share/icons/Papirus-Dark" ".local/share/icons/Sweet-Rainbow" ".local/share/icons/Breeze")
 PROTECTED_FILETYPE=("pdf" "zip" "tar" "gz" "7z" "wav" "mp3" "mp4" "mkv" "mov")
 HISTORY_PREFIX_TO_CLEAN=("pacman" "yay" "flatpak" "clear" "ls" "ll" "rm" "mv" "mkdir" "rmdir" "touch" "tar" "7z" "zip" "unzip" "unrar")
 
